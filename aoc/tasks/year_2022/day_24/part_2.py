@@ -81,10 +81,10 @@ def generate_rotation_func(arrays: BLIZZARDS):
 
 
 @timeit
-def solve(wind_func, blizzards: BLIZZARDS, walkable, start, target) -> tuple[BLIZZARDS, int]:
+def solve(wind_func, walkable, start, target, minute: int = 0) -> int:
+    """Return the absolute minute at which ``target`` is reached when leaving ``start`` at ``minute``."""
     elves = np.zeros_like(walkable, dtype=bool)
     elves[start] = True
-    minute = 0
 
     while not elves[target]:
         minute += 1
@@ -94,7 +94,7 @@ def solve(wind_func, blizzards: BLIZZARDS, walkable, start, target) -> tuple[BLI
         for blizzard in blizzards:
             np.logical_and(elves[1:-1, 1:-1], blizzard, out=elves[1:-1, 1:-1])
 
-    return blizzards, minute
+    return minute
 
 
 @timeit
@@ -103,15 +103,12 @@ def go(path: pathlib.Path = DATA_PATH) -> int:
 
     wind_func = generate_rotation_func(blizzards)
 
-    blizzards, time_first_trip = solve(
-        wind_func, blizzards, walkable, (0, 1), (walkable.shape[0] - 1, walkable.shape[1] - 2)
-    )
-    blizzards, time_second_trip = solve(
-        wind_func, blizzards, walkable, (walkable.shape[0] - 1, walkable.shape[1] - 2), (0, 1)
-    )
-    _, time_third_trip = solve(wind_func, blizzards, walkable, (0, 1), (walkable.shape[0] - 1, walkable.shape[1] - 2))
+    entrance = (0, 1)
+    goal = (walkable.shape[0] - 1, walkable.shape[1] - 2)
 
-    total_time = time_first_trip + time_second_trip + time_third_trip
+    minute = solve(wind_func, walkable, entrance, goal)
+    minute = solve(wind_func, walkable, goal, entrance, minute)
+    total_time = solve(wind_func, walkable, entrance, goal, minute)
 
     logger.info(f"{total_time}")
     return total_time

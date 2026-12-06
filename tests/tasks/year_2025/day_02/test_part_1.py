@@ -19,7 +19,7 @@ TEST_PATH = get_data_path(__file__, "test.txt")
         (38593856, 38593862, 38593859),
         (565653, 565659, 0),
         (824824821, 824824827, 0),
-        (2121212118, 21212121240, 0),
+        (2121212118, 2121212124, 0),
     ],
 )
 def test_sum_invalid_ids(lower_bound: int, upper_bound: int, expected: int):

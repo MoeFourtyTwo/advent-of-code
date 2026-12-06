@@ -13,4 +13,4 @@ def test_blue_print_simulation():
         "Each geode robot costs 2 ore and 7 obsidian."
     )
 
-    assert blueprint.simulate() == 56
+    assert blueprint.simulate(32) == 56

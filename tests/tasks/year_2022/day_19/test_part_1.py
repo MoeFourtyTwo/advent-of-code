@@ -17,9 +17,7 @@ def test_blue_print_simulation():
         "Each geode robot costs 2 ore and 7 obsidian."
     )
 
-    best_state = blueprint.simulate()
-
-    assert best_state.geode_count == 9
+    assert blueprint.simulate(24) == 9
 
 
 def test_blue_print_2_simulation():
@@ -31,6 +29,4 @@ def test_blue_print_2_simulation():
         "Each geode robot costs 3 ore and 12 obsidian."
     )
 
-    best_state = blueprint.simulate()
-
-    assert best_state.geode_count == 12
+    assert blueprint.simulate(24) == 12
