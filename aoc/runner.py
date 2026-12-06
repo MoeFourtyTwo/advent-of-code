@@ -52,9 +52,9 @@ def generate(year: int = -1, day: int = -1, part: int = -1) -> None:
     with open(_TEST_TEMPLATE_PATH) as f:
         src = Template(f.read())
         result = src.substitute(
-            {"year": f"year_{year}", "day": f"day_{day:02d}", "part": f"part_{ 1 if part < 1 else 2}"}
+            {"year": f"year_{year}", "day": f"day_{day:02d}", "part": f"part_{1 if part < 1 else 2}"}
         )
-    test_file_path = _TEST_TASK_ROOT / f"year_{year}" / f"day_{day:02d}" / f"test_part_{ 1 if part < 1 else 2}.py"
+    test_file_path = _TEST_TASK_ROOT / f"year_{year}" / f"day_{day:02d}" / f"test_part_{1 if part < 1 else 2}.py"
 
     test_file_path.parent.mkdir(parents=True, exist_ok=True)
     with open(test_file_path, "w+") as f:

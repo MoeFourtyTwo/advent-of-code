@@ -1,7 +1,7 @@
 # 🎄 Advent of Code Solutions in Python
 
 ![Advent of Code](https://img.shields.io/badge/Advent%20of%20Code-Yearly-brightgreen)
-![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Python](https://img.shields.io/badge/Python-3.14-blue)
 
 This repository contains my solutions to the Advent of Code challenges for various years, implemented in Python. Advent of Code is an annual coding event with daily programming puzzles throughout the month of December. These solutions are my personal implementations and are meant for educational purposes.
 
